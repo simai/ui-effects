@@ -4168,8 +4168,8 @@
         },
         {
           "path": "index.js",
-          "sha256": "fe1be2448a625702799fa9108858b623c301474eacc28e040adc5eed784f5894",
-          "size": 24574
+          "sha256": "cfd0df6dae04c45808d16f579251700fc191d59b35bfc4337eff375b01aad672",
+          "size": 24571
         },
         {
           "path": "preview.png",
@@ -4178,8 +4178,8 @@
         },
         {
           "path": "README.md",
-          "sha256": "b9dc8c2ab0a9a70cfd63e03a804596dba028b6cd324b24c602348651ff2cb27a",
-          "size": 8655
+          "sha256": "4093d48048b74f9c7824e9f48ef849218361d014e7ede6fd838659a50db5a4c5",
+          "size": 8794
         }
       ],
       "kit": {

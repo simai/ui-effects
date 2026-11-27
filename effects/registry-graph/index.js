@@ -149,7 +149,7 @@ export function mount(host, settings = {}, context = {}) {
     const p = n.d && `/${n.g.includes(lang()) ? lang() : n.g[0]}/${n.d}`, url = String(v.hrefPattern || '{path}').replace('{path}', p);
     return /^\//u.test(p ?? '') && /^(https?:)?\//u.test(url) ? url : '';
   };
-  // Hidden link list after the source; focus lights a star.
+  // Hidden star links after the source.
   const onFocus = e => { const i = e.target.dataset?.i; if (i != null) { mine = false; setHover(+i); } };
   const onBlur = () => setHover(-1);
   const LISTEN = [['focusin', onFocus], ['focusout', onBlur], ['keydown', onKey]];
@@ -324,7 +324,7 @@ export function mount(host, settings = {}, context = {}) {
     });
     return best;
   };
-  // The page may cancel registry-graph-open.
+  // Page may cancel it.
   const go = j => {
     const n = M.N[j], url = href(n);
     if (url && host.dispatchEvent(new win.CustomEvent('registry-graph-open', {bubbles: true, cancelable: true, detail: {name: n.n, url}}))) win.location.assign(url);
@@ -380,7 +380,7 @@ export function mount(host, settings = {}, context = {}) {
     if (hold) { hold = null; ease(rest, 750); return; }
     if (cancel || s.moved || !p) return;
     // Touch: first tap shows, second opens.
-    const j = hit(p.x, p.y, !mouse);
+    const j = mouse && mine && hover >= 0 ? hover : hit(p.x, p.y, !mouse);
     if (j >= 0 && (mouse || tapped === j)) { if (F.click) go(j); } else if (!mouse) { tapped = j; mine = true; setHover(j); }
   };
   const onWheel = e => {
