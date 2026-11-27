@@ -14,10 +14,7 @@
    so a colour utility on the area still wins (moved from SIMAI Framework
    Core's theme sheet with the engine). */
 @layer sf.base {
-  .sf-effect-area.theme-dark {
-    color: var(--sf-on-surface);
-  }
-  .sf-effect-area.theme-light {
+  .sf-effect-area:is(.theme-dark, .theme-light) {
     color: var(--sf-on-surface);
   }
 }

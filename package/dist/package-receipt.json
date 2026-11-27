@@ -9,9 +9,9 @@
   },
   "package_source": {
     "repository": "simai/ui-effects",
-    "revision": "ad9823f83a565ce879c2180c9f917238825c05cb",
+    "revision": "a6b19b37ee7c8abee185316d3032e9b882c7e1e2",
     "path": "package",
-    "tree": "913892d997f398ebc207e761272fcbfc8437b597"
+    "tree": "5af5b91e454855ea33f561a299b312844d9d95db"
   },
   "licence": {
     "ref": "Apache-2.0"
@@ -38,16 +38,16 @@
   },
   "builder": {
     "repository": "simai/ui-builder",
-    "revision": "97ba6c8892d7053af16c28c1ebdf88028c82691f",
+    "revision": "58fc73027f3b40a9f6fcc82f67e89542e4f1fb05",
     "clean": true
   },
   "node": "v24.21.0",
   "output": {
     "runtime_path": "smart",
     "files_count": 11,
-    "manifest_sha256": "be0e1f4e7d8bd1a5dd0caeb1247c1c24c5f777793110881e17d86843f6edc170",
+    "manifest_sha256": "191b1d7ba624e1a99d6beb5b6cee8b1837cd9354d9bfc10435bf503637d97630",
     "archive": "package-effects.tar",
-    "archive_sha256": "f5abbd8b546820cbcf4e123408f6e688e3bc918ee5b5eb32ea6947c99851a55a",
+    "archive_sha256": "1b1d7ff3a8c618fddd79df391e48999a23eff5f1406a9f1d69762288ebd3ae7f",
     "archive_format": "ustar; entries sorted; owner 0:0; mtime 0; modes 0755/0644"
   },
   "required_files": [
@@ -58,13 +58,13 @@
     },
     {
       "path": "smart/effect/js/effect.js",
-      "sha256": "31ecfa449aa5971f7f6870666bd80dfa9cd7cb9609952646844e0cf117e96b06",
-      "size": 103638
+      "sha256": "99f12857e7029548eb1382c03c2df8b0b469bacf5add40edd506d740fedf8b8e",
+      "size": 104640
     },
     {
       "path": "smart/effect/css/effect.css",
-      "sha256": "2bbd96923e403f303acf6974ace331cd565e45c840e914bfc2298f64abb24571",
-      "size": 862
+      "sha256": "482e024adaf0869a4ffdd920f81863c09a74ccdd0e247494c8592fbfcf18113d",
+      "size": 812
     }
   ],
   "inventory": {
@@ -112,43 +112,43 @@
     },
     {
       "path": "smart/effect/css/effect.css",
-      "sha256": "2bbd96923e403f303acf6974ace331cd565e45c840e914bfc2298f64abb24571",
-      "size": 862
+      "sha256": "482e024adaf0869a4ffdd920f81863c09a74ccdd0e247494c8592fbfcf18113d",
+      "size": 812
     },
     {
       "path": "smart/effect/css/effect.css.gz",
-      "sha256": "3067082a1416ace1bdc3fbad54f1081c04a5b6162c254cd9434c1592863a8510",
-      "size": 459
+      "sha256": "c17db65b1a1f824cf24de3b18c23851ddb805f5fb1271362bc20a82d2d267044",
+      "size": 457
     },
     {
       "path": "smart/effect/css/effect.min.css",
-      "sha256": "f7662a63643b35f3b46109e476acd21697b28baedf35f40c2e539b24c4a8ba71",
-      "size": 299
+      "sha256": "fd73d8336998b07620ea861cae5c9301c7335a54281a730d5f7f578cda2c601c",
+      "size": 262
     },
     {
       "path": "smart/effect/css/effect.min.css.gz",
-      "sha256": "eb5ea82790c783e5b667c78ccbaa39553a45b64431c8e73a47e91437ec09a11b",
+      "sha256": "eddad717a42bd7831c23debe450dfbaa433424946bbbd7a57b0e186a5f3a0424",
       "size": 180
     },
     {
       "path": "smart/effect/js/effect.js",
-      "sha256": "31ecfa449aa5971f7f6870666bd80dfa9cd7cb9609952646844e0cf117e96b06",
-      "size": 103638
+      "sha256": "99f12857e7029548eb1382c03c2df8b0b469bacf5add40edd506d740fedf8b8e",
+      "size": 104640
     },
     {
       "path": "smart/effect/js/effect.js.gz",
-      "sha256": "62a7ec12608afa24df191d1b0cf1b889d78c0a8a30dcd7a5db285e0cb03f83ce",
-      "size": 29623
+      "sha256": "e1d5a9abc16ab84200d206c27b5610b3ac05400334991d2a2d8f7c7e49377c88",
+      "size": 29919
     },
     {
       "path": "smart/effect/js/effect.min.js",
-      "sha256": "035f08e7c6866e9a2c058f5d9859f9a50287f87df92b7017be68f843c79134cf",
-      "size": 42641
+      "sha256": "ab2038055fd63813455f857f671739a34d6335bfbb1fe253b2c14a6eb7cab93a",
+      "size": 42821
     },
     {
       "path": "smart/effect/js/effect.min.js.gz",
-      "sha256": "3381dfd4a1dae028436f12e8fbf2ac6f8261f1c60738c367a407fdfa4c723869",
-      "size": 14919
+      "sha256": "1f274769720e923ff47c5f710d19dee13b91397b4a2248fa70948130ef0d9f85",
+      "size": 14977
     },
     {
       "path": "smart/rule.js",

@@ -129,6 +129,9 @@ var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([_cor
 // tree and out of the pointer's way, everything gone after destroy -- and a
 // foreign effect (not in the catalogue, or a pair given as an address) only in
 // a sandboxed frame of its own, or not at all with foreign: 'refuse'.
+// Since simai.effect 1.5 a manifest may declare interactive: true, and the
+// host of such an effect run in the page takes pointer events (hover, press,
+// click, wheel, touch) where none of the page's content is over it.
 
 
  // The fields a writer of an effect.json emits: the format named without a
@@ -174,7 +177,7 @@ function webAddress(value) {
 function checkEffectManifest(manifest) {
   if (!isObject(manifest)) return ['manifest: not an object'];
   const problems = [];
-  const allowed = ['schema', 'schema_version', 'id', 'version', 'label', 'author', 'entry', 'styles', 'preview', 'surfaces', 'schemes', 'pair', 'capabilities', 'settings', 'needs', 'homepage'];
+  const allowed = ['schema', 'schema_version', 'id', 'version', 'label', 'author', 'entry', 'styles', 'preview', 'surfaces', 'schemes', 'pair', 'capabilities', 'settings', 'needs', 'homepage', 'interactive'];
 
   for (const key of Object.keys(manifest)) if (!allowed.includes(key)) problems.push(`${key}: undeclared`);
 
@@ -196,7 +199,9 @@ function checkEffectManifest(manifest) {
 
   if (manifest.capabilities !== undefined && (!Array.isArray(manifest.capabilities) || !manifest.capabilities.every(name => CAPABILITIES.has(name)) || new Set(manifest.capabilities).size !== manifest.capabilities.length)) problems.push('capabilities: known names, each once'); // simai.effect 1.4: where the effect's author shows it, named in the about menu.
 
-  if (manifest.homepage !== undefined && webAddress(manifest.homepage) === null) problems.push('homepage: an http or https address');
+  if (manifest.homepage !== undefined && webAddress(manifest.homepage) === null) problems.push('homepage: an http or https address'); // simai.effect 1.5: the effect takes pointer events in its own layer.
+
+  if (manifest.interactive !== undefined && typeof manifest.interactive !== 'boolean') problems.push('interactive: true or false');
   if (!isObject(manifest.needs) || manifest.needs.network !== false || Object.keys(manifest.needs).length !== 1) problems.push('needs: {network: false}');
 
   if (!Array.isArray(manifest.settings)) {
@@ -737,10 +742,15 @@ function mountModule(host, {
   const problems = checkEffectManifest(manifest);
   if (problems.length) throw new TypeError(`Effect manifest is invalid: ${problems.join('; ')}`);
   const mount = typeof module === 'function' ? module : module?.mount;
-  if (typeof mount !== 'function') throw new TypeError('An effect module exports mount(host, settings, context)'); // The host stands under the page: read by nobody, touched by no pointer.
+  if (typeof mount !== 'function') throw new TypeError('An effect module exports mount(host, settings, context)'); // The host stands under the page: read by nobody, touched by no pointer --
+  // unless the manifest says the effect answers the pointer (simai.effect
+  // 1.5 interactive) and it runs in the page: then the host takes the events
+  // that reach it, which is only where no content of the page is over it.
+  // A foreign effect's sandbox frame never takes them.
 
   host.setAttribute('aria-hidden', 'true');
-  host.style.pointerEvents = 'none';
+  const takesPointer = manifest.interactive === true && !isSandboxed(module);
+  host.style.pointerEvents = takesPointer ? 'auto' : 'none';
   const ownsName = !host.hasAttribute('data-sf-effect');
   if (ownsName) host.setAttribute('data-sf-effect', manifest.id); // A mounted host is never taken for a declared placement still to mount.
 
@@ -856,6 +866,7 @@ function mountModule(host, {
       call('destroy'); // Whatever the effect left behind goes with it.
 
       host.replaceChildren();
+      host.style.pointerEvents = 'none';
       if (ownsName) host.removeAttribute('data-sf-effect');
       if (ownsState) host.removeAttribute(STATE);
     }
@@ -1065,7 +1076,8 @@ function report(element, effect, reason, detail = {}) {
 // The effect's host and a foreign effect's sandbox frame take no pointer
 // events, so a right-click over either lands on the area in the page: the
 // test runs here for both, and the frame is told nothing it was not told
-// before.
+// before. An interactive effect's host (simai.effect 1.5) takes them: the
+// right-click lands in its layer, which counts as the background.
 
 
 const LISTED_REPOSITORY = 'simai/ui-effects';
