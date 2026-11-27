@@ -366,7 +366,7 @@ export function mount(host, settings = {}, context = {}) {
     }
     canvas.setPointerCapture(e.pointerId);
     start = {x: p.x, y: p.y, lx: p.x, ly: p.y, type: e.pointerType, moved: 0,
-      timer: F.hold && win.setTimeout(() => { if (start && !start.moved) { hold = {x: start.lx, y: start.ly}; anim = null; kick(); } }, e.pointerType === 'mouse' ? 260 : 380)};
+      timer: F.hold && win.setTimeout(() => { if (start && !start.moved) { hold = {x: start.lx, y: start.ly}; anim = null; kick(); cur(); } }, e.pointerType === 'mouse' ? 260 : 380)};
   };
   const onUp = (e, cancel) => {
     const p = downs.get(e.pointerId);
