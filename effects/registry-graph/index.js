@@ -314,7 +314,7 @@ export function mount(host, settings = {}, context = {}) {
   const ease = (b, d = 700) => { anim = {a: {...view}, b, t0: now(), d: still ? 1 : d}; kick(); };
   const keep = () => { rest = {...view}; };
   const reset = () => { rest = {z: 1, x: 0, y: 0}; ease(rest); };
-  const cur = () => { canvas.style.cursor = hold || start?.moved ? 'grabbing' : mine && hover >= 0 && F.click ? 'pointer' : view.z > 1.01 && F.hold ? 'grab' : ''; };
+  const cur = () => (canvas.style.cursor = hold || start?.moved ? 'grabbing' : mine && F.click && href(M.N[hover] || {}) ? 'pointer' : view.z > 1.01 ? 'grab' : '');
   const setHover = j => { if (j !== hover) { hoverT = now(); hover = j; kick(); } cur(); };
   const hit = (x, y, touch) => {
     let best = -1, bd = 1e9;
