@@ -88,3 +88,13 @@ test('the passport, the npm manifest and the lock agree', () => {
   assert.deepEqual(passport.components.map(({element, rule, folder}) => [element, rule, folder]), [['sf-effect', 'cl-effect', 'effect']]);
   assert.equal(read('src/smart/effect/rule.js').includes("SF.RuleLoader['cl-effect']"), true);
 });
+
+test('simai.effect 1.5: interactive is an optional boolean, and only true gives the host the pointer', async () => {
+  const {checkEffectManifest} = await import('../src/smart/effect/engine/engine.js');
+  const manifest = {schema: 'simai.effect', schema_version: 1, id: 'probe', version: '1.0.0', label: {en: 'probe'}, entry: 'index.js', surfaces: ['hero'], settings: [], needs: {network: false}};
+  for (const value of [true, false, undefined]) assert.deepEqual(checkEffectManifest({...manifest, interactive: value}), [], String(value));
+  for (const value of ['true', 1, null, {}]) assert.deepEqual(checkEffectManifest({...manifest, interactive: value}), ['interactive: true or false'], String(value));
+  const engine = read('src/smart/effect/engine/engine.js');
+  assert.match(engine, /const takesPointer = manifest\.interactive === true && !isSandboxed\(module\);\s*host\.style\.pointerEvents = takesPointer \? 'auto' : 'none';/u, 'a sandboxed effect never takes the pointer');
+  assert.match(engine, /host\.replaceChildren\(\);\s*host\.style\.pointerEvents = 'none';/u, 'destroy gives the host back none');
+});

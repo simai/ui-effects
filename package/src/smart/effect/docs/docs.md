@@ -35,3 +35,11 @@ SIMAI Framework Core's `SF.Effects` held (`mountEffect`, `loadEffect`,
 
 A person who asked for less motion sees one still frame; nothing is drawn in a
 hidden tab; the layer is out of the accessibility tree and the pointer's way.
+
+Since simai.effect 1.5 a manifest may declare `"interactive": true`: the
+layer of such an effect, run in the page, then takes pointer events (hover,
+press, click, wheel, touch) wherever none of the area's content is over it,
+so the content keeps its own presses and its place in the tab order. The
+layer stays out of the accessibility tree and takes no focus; a foreign effect
+in the sandbox never takes the pointer; `destroy()` gives the layer back
+`pointer-events: none`. Without the flag, or with `false`, nothing changes.
