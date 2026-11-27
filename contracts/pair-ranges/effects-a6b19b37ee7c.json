@@ -1,0 +1,73 @@
+{
+  "schema": "simai.framework.set-pair-range",
+  "schema_version": 1,
+  "set": "effects",
+  "release": "effects-a6b19b37ee7c",
+  "version": "1.2.0",
+  "repository": "simai/ui-effects",
+  "package": {
+    "source_revision": "a6b19b37ee7c8abee185316d3032e9b882c7e1e2",
+    "build_revision": "8b7002b54d3515bd1c6f43c66643fe4a2baafed8",
+    "receipt_sha256": "3cfdee6bb3aab545076f3fd19d4774e1b3430cf5c4b74c4b8cc4f447ab8a6115",
+    "manifest_sha256": "191b1d7ba624e1a99d6beb5b6cee8b1837cd9354d9bfc10435bf503637d97630",
+    "archive_sha256": "1b1d7ff3a8c618fddd79df391e48999a23eff5f1406a9f1d69762288ebd3ae7f",
+    "files_count": 11
+  },
+  "built_over": {
+    "pair": "ui-eea8c0a97cc7",
+    "commit": "eea8c0a97cc76e06b02f94e2244861ebf20550e9",
+    "source_revision": "c4df9ae6fc057c192ffee0e6ca4e6dcdea299979"
+  },
+  "requires": {
+    "core_runtime": ">=1.25.0",
+    "runtime": {
+      "abi": 1,
+      "modules": {
+        "deprecations": [],
+        "page-language": [
+          "pageText"
+        ]
+      }
+    },
+    "relations": [],
+    "elements": [
+      "sf-effect"
+    ],
+    "free_elements": [],
+    "core_folder": null,
+    "variables": [
+      "--sf-on-surface"
+    ],
+    "js_api": [
+      "Effects",
+      "RuleLoader",
+      "language",
+      "package",
+      "runtimeModule"
+    ]
+  },
+  "interface_sha256": "397635dc9c10c907cd69a795e88e261c164d64a37abafcd372a9ea8f9e4c86f8",
+  "expires": null,
+  "not_covered": [
+    "behaviour behind an unchanged interface: token values, free component looks, smart-base behaviour under the same ABI",
+    "Framework code a bundle inlined at build time: a rebuild over the pair may give other bytes (pair-receipt.py equivalence)",
+    "the set gates over the pair: unit, manifest, browser and first-paint probes",
+    "the attributes, events and slots of the free elements the set renders (renamed only with dated aliases)",
+    "window.SF reached through an alias the scan cannot see (const s = SF; s.x)"
+  ],
+  "tooling": {
+    "repository": "simai/ui-builder",
+    "revision": "58fc73027f3b40a9f6fcc82f67e89542e4f1fb05",
+    "clean": true,
+    "as_of": "2026-11-27",
+    "notes": {
+      "relations_to_required_sets": [],
+      "variables_bound_by_the_page": [],
+      "js_names_not_public": []
+    }
+  },
+  "created_on": "2026-11-27",
+  "claims": {
+    "production_ready": false
+  }
+}
