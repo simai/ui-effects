@@ -1,4 +1,4 @@
-// Registry graph (simai.effect 1.4.0; dark): SIMAI Framework parts as a galaxy. Data: the pair's
+// Registry graph (simai.effect 1.5.0; dark, interactive): SIMAI Framework parts as a galaxy. Data: the pair's
 // registry export in a JSON script of the page (source = its id).
 
 const {sin, cos, sqrt, min, max, abs, PI, round, ceil, floor, log, exp, hypot, tan} = Math;
@@ -35,7 +35,7 @@ function readTones(host, mono) {
   return t;
 }
 
-// Links are [user, used]; counts come from them. No data: the sky and the bulge only.
+// Links are [user, used]; no data: sky and bulge only.
 function model(data, v) {
   const N = arr(data?.nodes).map((n, i) => ({i, n: String(n?.name ?? ''), f: max(0, ['core', 'utility', 'component', 'smart'].indexOf(n?.family)), d: n?.docs, g: n?.langs ?? ['ru'], u: 0, o: 0, users: [], used: []}));
   for (const [a, b] of arr(data?.edges)) {
@@ -59,7 +59,7 @@ function model(data, v) {
   return {N, order, P, arms: two ? [0, 2] : [0, 1, 2, 3], weak: !two && !four};
 }
 
-// Nebulae, bulge and dust in three rings; each turns at its mean speed.
+// Nebulae, bulge, dust: three rings, each at its mean speed.
 function rings(doc, M, T, F, k) {
   const C = RINGS.map(() => cv(doc, RS, RS)), X = C.map(c => c.getContext('2d')), px = q => (q / EXT * .5 + .5) * RS;
   const blob = (r0, x, y, r, c, a) => {
@@ -110,7 +110,7 @@ function field(doc, W, H, dpr, T) {
 export function mount(host, settings = {}, context = {}) {
   const calm = () => !!(context.reducedMotion || motion?.matches), doc = host.ownerDocument, win = doc.defaultView, canvas = doc.createElement('canvas'), g = canvas.getContext('2d', {alpha: false}), motion = win.matchMedia?.('(prefers-reduced-motion: reduce)');
   canvas.setAttribute('aria-hidden', 'true');
-  canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none';
+  canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y';
   host.append(canvas);
   let v = {...settings}, T, F, M, ringC, fl, halos, cores, fb, bg, src, nav, OM = 0, PX, PY, PS, font = '',
     still = calm(), paused = false, visible = true, raf = 0, last = 0, t = 0, W = 1, H = 1, dpr = 1, CX = 0, CY = 0, S = 1, narrow = false,
@@ -133,7 +133,7 @@ export function mount(host, settings = {}, context = {}) {
     });
     cores = {}; ringC = fl = fb = bg = null;
   };
-  // Crisp stars: core discs cached at device resolution, copied 1:1 on whole device pixels.
+  // Crisp stars: device-pixel core discs, copied 1:1.
   const disc = (f, rd) => {
     const q = max(1, round(rd * 4)) / 4, key = f + ':' + q;
     let c = cores[key];
@@ -200,7 +200,7 @@ export function mount(host, settings = {}, context = {}) {
     font = style.fontFamily; fl = fb = bg = null; cores = {};
     draw();
   };
-  // Bounded differential turn: arms never wind up.
+  // Bounded turn: arms never wind up.
   const spin = r => (OM ? OM * t + .38 * (1 - min(1, r)) * sin(TAU * t / 240) : 0);
 
   const draw = () => {
@@ -215,8 +215,7 @@ export function mount(host, settings = {}, context = {}) {
       const a = (F.arms ? n.ta : n.tf) + spin(n.r), gx = n.r * cos(a), gy = n.r * sin(a) * COSI;
       PX[j] = ox + (gx * ct - gy * st) * sc; PY[j] = oy + (gx * st + gy * ct) * sc; PS[j] = n.s * grow;
     });
-    // Two caches: sky + field (parallax, pan); rings + halos over it (a ring's 1.5 device px
-    // step at its rim, view, lit star).
+    // Cached: sky + field; rings + halos over it.
     const k1 = [sn(ex), sn(ey)] + '', k2 = [k1, ox, oy, sc, hover, ...A] + '';
     if (fb?.key !== k1) {
       const gr = (fb = mk(fb)).createRadialGradient(CX * dpr, CY * dpr, 0, CX * dpr, CY * dpr, max(W, H) * dpr);
@@ -229,7 +228,7 @@ export function mount(host, settings = {}, context = {}) {
       k.resetTransform(); k.globalAlpha = 1; op('copy', k); k.drawImage(fb.canvas, 0, 0); op('lighter', k);
       ringC.forEach((c, i) => { k.setTransform(dpr, 0, 0, dpr, ox * dpr, oy * dpr); k.rotate(TILT); k.scale(sc, sc * COSI); k.rotate(A[i]); k.drawImage(c, -EXT, -EXT, 2 * EXT, 2 * EXT); });
       k.setTransform(dpr, 0, 0, dpr, 0, 0); k.key = k2;
-      // Tight halos, never drawn larger than their 64 px sprite.
+      // Halos never above their 64 px sprite.
       if (F.bloom) M.N.forEach((n, j) => {
         const on = lit.has(j), hs = min(31 / dpr, rad(j) * (on ? 5.5 : 4.5));
         k.globalAlpha = kin && !on ? .108 : on ? .85 : .6; k.drawImage(halos[n.f], sn(PX[j]) - hs, sn(PY[j]) - hs, 2 * hs, 2 * hs);
@@ -268,7 +267,7 @@ export function mount(host, settings = {}, context = {}) {
       }
     });
     g.globalAlpha = 1; op('source-over'); g.textBaseline = 'middle';
-    // Names past x2.2: biggest first, 40 at most, no overlap.
+    // Names past x2.2: 40 biggest, no overlap.
     if (F.names && z > 2.2) {
       const vis = [], boxes = [];
       for (let j = 0; j < M.N.length; j++) { const x = PX[j], y = PY[j]; if (M.N[j].n && (narrow || x > W * .46) && x > 0 && y > 0 && x < W && y < H) vis.push(j); }
@@ -315,7 +314,8 @@ export function mount(host, settings = {}, context = {}) {
   const ease = (b, d = 700) => { anim = {a: {...view}, b, t0: now(), d: still ? 1 : d}; kick(); };
   const keep = () => { rest = {...view}; };
   const reset = () => { rest = {z: 1, x: 0, y: 0}; ease(rest); };
-  const setHover = j => { if (j !== hover) { hoverT = now(); hover = j; kick(); } };
+  const cur = () => { canvas.style.cursor = hold || start?.moved ? 'grabbing' : mine && hover >= 0 && F.click ? 'pointer' : view.z > 1.01 && F.hold ? 'grab' : ''; };
+  const setHover = j => { if (j !== hover) { hoverT = now(); hover = j; kick(); } cur(); };
   const hit = (x, y, touch) => {
     let best = -1, bd = 1e9;
     M.N.forEach((n, j) => {
@@ -331,8 +331,8 @@ export function mount(host, settings = {}, context = {}) {
   };
 
   const at = e => {
-    const box = host.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top, target = e.target;
-    return {x, y, in: x >= 0 && y >= 0 && x <= box.width && y <= box.height && !target?.closest?.('a,button,input,textarea,select,label,[role="button"]') && host.parentElement?.contains(target) !== false};
+    const box = host.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+    return {x, y, in: x >= 0 && y >= 0 && x <= box.width && y <= box.height};
   };
   const onMove = e => {
     const p = at(e);
@@ -343,7 +343,7 @@ export function mount(host, settings = {}, context = {}) {
       return;
     }
     if (start) {
-      if (!start.moved && hypot(p.x - start.x, p.y - start.y) > 6) { start.moved = 1; if (!hold) clearTimeout(start.timer); }
+      if (!start.moved && hypot(p.x - start.x, p.y - start.y) > 6) { start.moved = 1; cur(); if (!hold) clearTimeout(start.timer); }
       if (hold) { hold.x = p.x; hold.y = p.y; return; }
       if (start.moved && view.z > 1.01) { view.x += p.x - start.lx; view.y += p.y - start.ly; keep(); kick(); }
       start.lx = p.x; start.ly = p.y;
@@ -364,6 +364,7 @@ export function mount(host, settings = {}, context = {}) {
       pinch = {d: hypot(a.x - b.x, a.y - b.y) || 1, z: view.z};
       return;
     }
+    canvas.setPointerCapture(e.pointerId);
     start = {x: p.x, y: p.y, lx: p.x, ly: p.y, type: e.pointerType, moved: 0,
       timer: F.hold && win.setTimeout(() => { if (start && !start.moved) { hold = {x: start.lx, y: start.ly}; anim = null; kick(); } }, e.pointerType === 'mouse' ? 260 : 380)};
   };
@@ -375,6 +376,7 @@ export function mount(host, settings = {}, context = {}) {
     clearTimeout(start.timer);
     const s = start, mouse = s.type === 'mouse';
     start = null;
+    cur();
     if (hold) { hold = null; ease(rest, 750); return; }
     if (cancel || s.moved || !p) return;
     // Touch: first tap shows, second opens.
@@ -399,8 +401,9 @@ export function mount(host, settings = {}, context = {}) {
     if (k !== '0') { keep(); kick(); }
   }
   const events = [['pointermove', onMove], ['pointerdown', onDown], ['pointerup', e => onUp(e, false)], ['pointercancel', e => onUp(e, true)],
-    ['dblclick', e => { if (F.hold && at(e).in) reset(); }], ['contextmenu', e => { if (hold || start) e.preventDefault(); }], ['wheel', onWheel]];
-  for (const [type, fn] of events) win.addEventListener(type, fn, {passive: !/wh|co/.test(type)});
+    ['dblclick', () => { if (F.hold) reset(); }], ['contextmenu', e => { if (hold || start) e.preventDefault(); }], ['wheel', onWheel],
+    ['pointerleave', e => { if (!downs.has(e.pointerId)) { parT.x = parT.y = 0; if (mine) { mine = false; setHover(-1); } kick(); } }]];
+  for (const [type, fn] of events) canvas.addEventListener(type, fn, {passive: !/wh|co/.test(type)});
 
   const sizes = new ResizeObserver(resize);
   const screen = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) kick(); else stop(); });
@@ -423,7 +426,7 @@ export function mount(host, settings = {}, context = {}) {
       stop(); clearTimeout(start?.timer); sizes.disconnect(); screen.disconnect();
       doc.removeEventListener('visibilitychange', onVisibility);
       motion?.removeEventListener?.('change', onMotion);
-      for (const [type, fn] of events) win.removeEventListener(type, fn);
+      for (const [type, fn] of events) canvas.removeEventListener(type, fn);
       drop(); canvas.remove();
     },
   };

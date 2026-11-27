@@ -3,11 +3,11 @@
   "schema": "simai.ui-effects.catalogue",
   "version": 4,
   "repository": "simai/ui-effects",
-  "standard": "simai.effect 1.4.0",
+  "standard": "simai.effect 1.5.0",
   "framework": {
-    "pair": "ui-1ed6b6c9a040",
-    "ui": "1ed6b6c9a040bf5157cdaa2911db70c5d6196af1",
-    "ui_source": "acc113415d98032041f3fdbf3e2ba622c48465a1"
+    "pair": "ui-4f5678e8c0ed",
+    "ui": "4f5678e8c0ed77938a4bb880d44086e786ee36ac",
+    "ui_source": "1b1b9ea7561030d59727d588da0990e5f5fb51e3"
   },
   "counts": {
     "effects": 47,
@@ -265,7 +265,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 14,
         "total": 14
       }
@@ -350,7 +350,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 14,
         "total": 14
       }
@@ -435,7 +435,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -520,7 +520,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 14,
         "total": 14
       }
@@ -605,7 +605,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -691,7 +691,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -775,7 +775,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 14,
         "total": 14
       }
@@ -860,7 +860,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 14,
         "total": 14
       }
@@ -944,7 +944,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 14,
         "total": 14
       }
@@ -1028,7 +1028,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -1113,7 +1113,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 14,
         "total": 14
       }
@@ -1198,7 +1198,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -1280,7 +1280,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 14,
         "total": 14
       }
@@ -1363,7 +1363,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -1448,7 +1448,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -1532,7 +1532,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -1616,7 +1616,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -1701,7 +1701,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -1785,7 +1785,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 14,
         "total": 14
       }
@@ -1869,7 +1869,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 14,
         "total": 14
       }
@@ -1955,7 +1955,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -2040,7 +2040,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -2126,7 +2126,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -2212,7 +2212,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -2297,7 +2297,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 14,
         "total": 14
       }
@@ -2383,7 +2383,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -2469,7 +2469,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -2554,7 +2554,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -2639,7 +2639,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -2725,7 +2725,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -2809,7 +2809,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 14,
         "total": 14
       }
@@ -2895,7 +2895,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -2980,7 +2980,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 14,
         "total": 14
       }
@@ -3065,7 +3065,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 14,
         "total": 14
       }
@@ -3151,7 +3151,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -3237,7 +3237,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -3323,7 +3323,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -3409,7 +3409,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -3494,7 +3494,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -3580,7 +3580,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -3667,7 +3667,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -3754,7 +3754,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -3840,7 +3840,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -3926,7 +3926,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -4012,7 +4012,7 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
@@ -4100,14 +4100,14 @@
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 17,
         "total": 17
       }
     },
     {
       "id": "registry-graph",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "label": {
         "ru": "Галактика реестра",
         "en": "Registry galaxy",
@@ -4163,13 +4163,13 @@
       "files": [
         {
           "path": "effect.json",
-          "sha256": "4efa50c1b20ba406f95ff57023bbf66c2758a38328b697738339c830da54dfdf",
-          "size": 13555
+          "sha256": "d94dfc798f864aa032695b8cd12cb567c46ada46689dbeddf95e838fd6cebd69",
+          "size": 13578
         },
         {
           "path": "index.js",
-          "sha256": "00db09094719414a480ae30f4cb1cb73640277e33a9cb580739abfba219e6a33",
-          "size": 24549
+          "sha256": "f297be4164ff6f0784100e7aadc0a4a6c6400d2ca246f3fb23b4982a8e8678d7",
+          "size": 24568
         },
         {
           "path": "preview.png",
@@ -4178,13 +4178,13 @@
         },
         {
           "path": "README.md",
-          "sha256": "986b90efb731b6eb11f7422c3e19b12d5cbd473d29f9225d3973a66193eaa558",
-          "size": 7898
+          "sha256": "b9dc8c2ab0a9a70cfd63e03a804596dba028b6cd324b24c602348651ff2cb27a",
+          "size": 8655
         }
       ],
       "kit": {
         "status": "pass",
-        "framework": "ui-1ed6b6c9a040",
+        "framework": "ui-4f5678e8c0ed",
         "passed": 14,
         "total": 14
       }

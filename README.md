@@ -18,12 +18,12 @@ there will be many. The Framework ships only the core: `SF.Effects`, the
 
 | Path | What it is |
 |:---|:---|
-| `effects/<id>/` | One effect: `effect.json` (simai.effect 1.1 manifest with `schemes` and `capabilities`), `index.js`, `preview.png`, `README.md` |
+| `effects/<id>/` | One effect: `effect.json` (simai.effect manifest with `schemes`, `capabilities` and, since 1.5, `interactive`), `index.js`, `preview.png`, `README.md` |
 | `effects/policy.json` | Catalogue sidecar: order, categories, descriptions and roles in the eight site languages, tags |
 | `catalogue/categories.json` | The closed set of subjects the gallery filters by ([schema](catalogue/categories.schema.json)) |
 | `catalogue/index.json` | Generated catalogue: every effect, its files with SHA-256 and size, the kit result ([schema](catalogue/index.schema.json)) |
 | `catalogue/kit.json` | Kit results per effect, written by `scripts/kit.mjs` |
-| `framework.lock.json` | The Framework release everything is checked against (`ui-1ed6b6c9a040`) |
+| `framework.lock.json` | The Framework release everything is checked against (`ui-4f5678e8c0ed`) |
 | `site/` | The catalogue site, built in eight languages from `site/i18n/` (each language in its own folder: `en/`, `ru/`, `es/`, `pt-br/`, `de/`, `zh-cn/`, `fr/`, `ja/`; the root only redirects to the visitor's language, English by default); it places effects through the core's `SF.Effects` |
 | `service/votes/` | The votes service: anonymous likes, dislikes and use counts ([docs/VOTES.md](docs/VOTES.md)) |
 | `templates/effect/` | A template effect to start from |

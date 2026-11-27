@@ -2,9 +2,9 @@
   "schema": "simai.ui-effects.kit",
   "version": 2,
   "framework": {
-    "pair": "ui-1ed6b6c9a040",
-    "ui": "1ed6b6c9a040bf5157cdaa2911db70c5d6196af1",
-    "ui_source": "acc113415d98032041f3fdbf3e2ba622c48465a1"
+    "pair": "ui-4f5678e8c0ed",
+    "ui": "4f5678e8c0ed77938a4bb880d44086e786ee36ac",
+    "ui_source": "1b1b9ea7561030d59727d588da0990e5f5fb51e3"
   },
   "kit": {
     "script": "scripts/effect-kit.mjs",
@@ -288,7 +288,7 @@
       "failed": []
     },
     "registry-graph": {
-      "digest": "90e0d434270ba399d513fcc6e99a8b4e33e24e0704a464bf714dcdd2d2712a18",
+      "digest": "fb2b1feecae0848c41747b4ba77ee71da9e6ab8db808330014f4b2def9f7f943",
       "passed": 14,
       "total": 14,
       "failed": []

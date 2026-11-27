@@ -3,7 +3,7 @@
 The parts of SIMAI Framework as the stars of a spiral galaxy. The more a part is used, the nearer the centre; the more links it has, the bigger its star; its family gives its colour. Hover a star and only its name and its links appear; a click opens the part's docs page in the page language; press and hold zooms in.
 
 - **Russian name:** Галактика реестра
-- **Version:** 0.1.0, simai.effect 1.4.0
+- **Version:** 0.2.0, simai.effect 1.5.0, `interactive: true`
 - **Surfaces:** hero, section
 - **Tags:** registry, graph, sky
 - **Role:** The docs home hero (owner decisions C375 and C377, 2026-11-19). A night panel in both themes: the glow of a galaxy needs darkness.
@@ -43,7 +43,7 @@ After the source script the effect writes a visually hidden list of links to the
 - **Click:** opens `/<lang>/<docs>` in the page language (`lang` of the nearest element) when the part lists it in `langs`, else in the first of `langs`; one export and one banner serve every language, and once the docs site falls back to Russian by itself the pair may list every language, at `hrefPattern` with `{path}` replaced. The effect first sends `registry-graph-open` (bubbles, cancelable, `detail: {name, url}`) from its host; a page that cancels it opens the page itself. On touch the second tap on the same star opens.
 - **Zoom:** press and hold (260 ms mouse, 380 ms touch) zooms smoothly toward the pointer, which steers; release eases back. Ctrl or ⌘ + wheel and a pinch zoom, a drag pans a zoomed view, a double-click resets.
 
-The galaxy sits right of centre in a wide area (the text side stays calm), lower and centred in a narrow one; on a right-to-left page it moves to the left. The host takes no pointer events: the effect listens on the window and ignores presses on links, buttons and fields. Reduced motion draws one still frame; frames stop off screen and on a hidden tab; the canvas is at most twice the CSS size.
+The galaxy sits right of centre in a wide area (the text side stays calm), lower and centred in a narrow one; on a right-to-left page it moves to the left. The manifest declares `interactive: true` (simai.effect 1.5): the core gives the effect's layer pointer events where none of the page's content is over it, and the effect listens on its own canvas only, never on the window. The hero's text and buttons over it keep their presses and their place in the tab order; a press on the scene captures that pointer, so a hold or a drag that runs over the text stays the scene's; leaving the scene takes the name away. The cursor is a hand over a star that opens, a grab hand on a zoomed view. The canvas has `touch-action: pan-y`: a vertical swipe scrolls the page, a pinch zooms the scene. It needs a core or set engine that knows the flag (SIMAI Framework pair `ui-4f5678e8c0ed` or later, set `effects` 1.2.0 or later); with an older one the layer takes no pointer and the scene is still. Reduced motion draws one still frame; frames stop off screen and on a hidden tab; the canvas is at most twice the CSS size.
 
 ## Settings
 
@@ -70,7 +70,7 @@ Theme modes a placement may choose: `auto`, `dark`.
 
 ## Files
 
-- `effect.json`: the manifest (simai.effect 1.4.0).
+- `effect.json`: the manifest (simai.effect 1.5.0, `interactive: true`).
 - `index.js`: the module, `mount(host, settings, context)`.
 - `preview.png`: a still of the home scheme, 640×360.
 

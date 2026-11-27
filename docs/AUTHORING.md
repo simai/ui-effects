@@ -41,7 +41,14 @@ Rules every effect follows:
   draws the same scene. The kit's contrast check samples frames; a randomly
   placed picture passes one run and fails the next.
 - **Press, drag, click.** An effect may answer a click and a press-drag in its
-  area (read from the window, never from a link, a button or a field). A
+  area (read from the window, never from a link, a button or a field).
+- **Interactive effects (simai.effect 1.5).** An effect that answers the
+  pointer as a scene (hover, click, hold, wheel, touch) declares
+  `"interactive": true` in `effect.json`. Its host then takes pointer events
+  wherever none of the page's content is over it, so the effect listens on its
+  own canvas, never on `window`, and the text and buttons over it keep their
+  presses and their tab order. It may capture a pointer it pressed. It still
+  takes no focus. A foreign effect in the sandbox never gets the pointer. A
   press-drag also selects the text over the area, so a page that offers it
   sets `user-select: none` on that area. Say in the `interactive` hint what
   each gesture does.
